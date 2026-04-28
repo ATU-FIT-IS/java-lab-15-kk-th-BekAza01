@@ -1,15 +1,23 @@
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
+import java.util.Scanner;
 
-public class MainTest {
+public class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
 
-    @Test
-    void testSum() {
-        assertEquals(5, Main.sum(2, 3));
-    }
+        System.out.print("Сан енгізіңіз: ");
 
-    @Test
-    void testNegative() {
-        assertEquals(-1, Main.sum(2, -3));
+        if (input.hasNextInt()) {
+            int number = input.nextInt();
+
+            if (number % 2 == 0) {
+                System.out.println("Жұп сан");
+            } else {
+                System.out.println("Тақ сан");
+            }
+        } else {
+            System.out.println("Қате! Бүтін сан енгізіңіз.");
+        }
+
+        input.close();
     }
 }
